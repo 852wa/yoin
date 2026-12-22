@@ -152,7 +152,7 @@
     /* 「おまかせ」は曲の場面ごとに映像を替える */
     draw(t, dt, real = dt) { // real は一時停止中も進む時間。色替えと場面転換に使う
       this.real = real;
-      const auto = { intro: 'liquid', A: 'solid', B: 'shapes', "A'": ['track', 'curve', 'line'][(this.seed || 0) % 3], outro: 'both', end: 'both' };
+      const auto = { intro: 'liquid', A: 'solid', B: 'shapes', "A'": ['track', 'curve', 'line'][(this.seed || 0) % 3], "B'": 'shapes', C: 'net', "C'": 'net', D: 'liquid', "D'": 'liquid', inter: 'both', outro: 'both', end: 'both' };
       const now = this.mode === 'auto' ? auto[this.sec] || 'liquid' : this.mode;
       if (this.shown && now !== this.shown && !this.calm.matches) {
         const s = document.createElement('canvas'); s.width = this.W; s.height = this.H; s.getContext('2d').drawImage(this.cv, 0, 0);

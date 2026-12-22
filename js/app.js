@@ -16,17 +16,17 @@
   /* 次の曲は、映像も色も今と違うものになる番号を選ぶ */
   const newSeed = () => {
     for (;;) {
-      const s = 1 + Math.floor(Math.random() * 99999), a = look(s), b = piece && look(piece.seed);
+      const s = Composer.pick(), a = look(s), b = piece && look(piece.seed);
       if (!b || (a.mode !== b.mode && a.paper !== b.paper)) return s;
     }
   };
-  const fromHash = () => { const n = parseInt(location.hash.slice(1), 10); return n > 0 && n < 1e6 ? n : null; };
+  const fromHash = () => { const n = parseInt(location.hash.slice(1), 10); return n > 0 && n <= Composer.LAST ? n : null; };
 
   function setPiece(seed) {
     piece = Composer.compose(seed); vis.seed = seed; applyLook(); si = vi = ci = 0; vis.clear();
     history.replaceState(null, '', '#' + seed);
     $('title').textContent = `No. ${seed}`;
-    $('meta').textContent = `${piece.keyName} · ${piece.bpm} BPM`;
+    $('meta').textContent = `${piece.keyName} · ${piece.meter || '4/4'} · ${piece.bpm} BPM · ${Math.floor(piece.duration / 60)}:${String(Math.floor(piece.duration % 60)).padStart(2, '0')}`;
     $('chord').textContent = '';
   }
   function setState(s) {

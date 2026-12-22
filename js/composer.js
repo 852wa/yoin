@@ -1,4 +1,4 @@
-/* 作曲: seed から 1 曲ぶんの音符イベントを作る。DOM/Audio に依存しない純関数。 */
+/* 作曲 第1版(番号 999999 まで): seed から 1 曲ぶんの音符イベントを作る。DOM/Audio に依存しない純関数。 */
 (function (root) {
   'use strict';
 
@@ -264,5 +264,5 @@
     return { seed, bpm, mode, key, keyName: KEY_JA[mode][key], events: ev, chords: chordsOut, duration: end + 7.5 };
   }
 
-  root.Composer = { compose, rng };
+  root.Composer = { compose, rng, voice, mod, NAME_S, NAME_F, KEY_JA, FLAT, QUALITY }; // 後半は composer2.js も使う
 })(typeof self !== 'undefined' ? self : globalThis);
