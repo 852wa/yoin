@@ -2,6 +2,7 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const vis = new Visual($('stage'));
+  const SITE = '852wa.github.io/yoin'; // 録画の左下に入れるアドレス
   const CREDIT = ['Piano: Salamander Grand Piano by Alexander Holm', 'CC BY 3.0 (creativecommons.org/licenses/by/3.0), modified'];
   const AHEAD = 2.6; // 秒。タブが裏に回っても途切れないよう先まで予約する
 
@@ -121,7 +122,7 @@
       g.master.disconnect(dest); stream.getTracks().forEach((t) => t.stop());
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(parts, { type: type.split(';')[0] }));
       a.download = `yoin-${seed}.${type.includes('mp4') ? 'mp4' : 'webm'}`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      endRec(); say(Piano.TONES[active].sampled ? '動画を保存しました。左下に音源のクレジットが入っています' : '動画を保存しました');
+      endRec(); say(Piano.TONES[active].sampled ? '動画を保存しました。左下にアドレスと音源のクレジットが入っています' : '動画を保存しました');
     };
     rec = mr; mr.start(1000); setState('playing');
     say('この曲を最初から録画しています。このタブを開いたままにしてください');
@@ -190,7 +191,7 @@
     if ($('chord').textContent !== ch) $('chord').textContent = ch;
     if (state !== 'loading') $('bar').style.transform = `scaleX(${state === 'idle' ? 0 : Math.max(0, Math.min(1, vt / piece.duration))})`;
     vis.draw(vt, state === 'paused' ? 0 : dt, dt);
-    if (rec && Piano.TONES[active].sampled) vis.stamp(CREDIT);
+    if (rec) vis.stamp(Piano.TONES[active].sampled ? [SITE, ...CREDIT] : [SITE]);
   }
   setPiece(fromHash() || newSeed()); setState('idle'); requestAnimationFrame(frame);
   window.__yoin = { get state() { return state; }, get piece() { return piece; }, get ctx() { return ctx; }, get bank() { return bank; }, vis };

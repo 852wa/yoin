@@ -102,7 +102,7 @@
     clear() { this.nodes = []; this.links = []; this.tags = []; this.lastMel = null; this.motion.reset(); }
     chord(ch, t) { this.sec = ch.sec; this.motion.chord(ch.name, ch.light, t); }
 
-    /* 録画する映像の左下に、音源のクレジットを小さく焼き込む */
+    /* 録画する映像の左下に、アドレスや音源のクレジットを小さく焼き込む */
     stamp(lines) {
       const { c, W, H } = this, fs = Math.min(W, H) * 0.0135, x = fs * 1.8;
       c.save(); c.font = `500 ${fs}px "Helvetica Neue","Segoe UI","Hiragino Sans",sans-serif`; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
