@@ -10,7 +10,7 @@ h1 { font-size: 16px; font-weight: 600; letter-spacing: .2em; }
 #chord { font-size: 16px; font-variant-numeric: tabular-nums; }
 footer { bottom: max(18px, env(safe-area-inset-bottom)); flex-wrap: wrap; }
 #info span + span { margin-left: 14px; }
-#credit { font-size: 12px; }
+#credit, #site { font-size: 12px; }
 a { color: inherit; text-underline-offset: 3px; }
 nav { display: flex; flex-wrap: wrap; margin: 0 0 0 -10px; }
 
